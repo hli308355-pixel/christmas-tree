@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="一棵由银色星尘汇聚而成的圣诞树，送你一份冬日祝福。">
+<title>星河寄来的圣诞祝福</title>
+<style>
+*{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#f5f8ff;background:radial-gradient(ellipse at 50% 38%,#24364c 0%,#101c2d 42%,#050b15 100%)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.glow{position:absolute;width:min(75vw,520px);height:min(75vw,520px);left:50%;top:43%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(211,231,255,.14),rgba(157,194,230,.04) 42%,transparent 70%);filter:blur(12px)}
+.content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 18px 30px;pointer-events:none}
+.kicker{font-size:11px;letter-spacing:.48em;color:#b9cde1;margin-bottom:10px;text-transform:uppercase;opacity:.9}
+h1{font-weight:300;font-size:clamp(27px,7vw,42px);letter-spacing:.22em;margin:0 0 7px;text-shadow:0 0 22px #d8ecff88}
+.sub{font-size:11px;letter-spacing:.32em;color:#9db2c9;margin-bottom:10px}
+.tree-space{height:min(58vh,510px);width:min(92vw,520px);max-height:510px}
+.message{margin-top:0;font-size:14px;line-height:2.05;letter-spacing:.12em;color:#e3edf8;text-shadow:0 2px 15px #b6d8ff66}
+.message strong{font-weight:400;color:#fff;letter-spacing:.2em}
+.signature{font-size:10px;letter-spacing:.28em;color:#91a8c1;margin-top:12px}
+.controls{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:center;gap:12px;pointer-events:auto}
+button{border:1px solid #c7d9eb66;color:#eaf4ff;background:#d8eaff10;border-radius:30px;padding:10px 17px;font-size:12px;letter-spacing:.12em;backdrop-filter:blur(10px)}
+button:active{background:#d8eaff2b}
+.hint{position:absolute;bottom:7px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.15em;color:#8298b2;pointer-events:none}
+#intro{position:absolute;inset:0;z-index:5;background:radial-gradient(circle at center,#263a51,#07111f 70%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;transition:opacity 1s}
+#intro.hide{opacity:0;pointer-events:none}
+.enter{font-size:14px;padding:14px 28px;letter-spacing:.25em;border-color:#e7f3ff99;box-shadow:0 0 28px #b9dcff30}
+.intro-title{font-size:25px;letter-spacing:.25em;font-weight:300}
+.intro-sub{font-size:10px;letter-spacing:.3em;color:#a8bfd8}
+@media(max-height:700px){.tree-space{height:51vh}.message{font-size:12px}.kicker{margin-bottom:5px}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><div class="glow"></div>
+<div id="intro"><div class="intro-title">一份来自星河的礼物</div><div class="intro-sub">A LITTLE CHRISTMAS MAGIC</div><button class="enter" id="enter">✨ 点亮圣诞树</button><div class="intro-sub">轻触开启 · 建议打开声音</div></div>
+<div class="content">
+  <div class="kicker">MERRY CHRISTMAS · 2026</div>
+  <h1>圣诞快乐</h1><div class="sub">A SILVER CHRISTMAS</div>
+  <div class="tree-space"></div>
+  <div class="message"><strong>愿你眼里有星河，心中有暖意。</strong><br>愿每一个平凡的日子，都闪闪发光。<br>新的一年，平安喜乐，万事胜意。</div>
+  <div class="signature">把冬日的浪漫，送给特别的你</div>
+</div>
+<div class="controls"><button id="music">♫ 开启音乐</button><button id="replay">✧ 再次点亮</button></div>
+<div class="hint">轻触星光 · 让祝福绽放</div>
+<script>
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');
+let w,h,dpr,stars=[],flakes=[],tree=[],started=false,phase=0;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);makeStars();makeTree()}
+function rand(a,b){return a+Math.random()*(b-a)}
+function makeStars(){stars=Array.from({length:130},()=>({x:rand(0,w),y:rand(0,h),r:rand(.4,1.6),a:rand(.15,.8),s:rand(.003,.014)}));flakes=Array.from({length:70},()=>({x:rand(0,w),y:rand(0,h),r:rand(.7,2),v:rand(.25,.9),dr:rand(-.25,.25)}))}
+function makeTree(){tree=[];let cx=w/2, top=h*.25, height=Math.min(h*.47,390), base=top+height;for(let i=0;i<1350;i++){let t=Math.random(), y=top+t*height, spread=t*height*.39, x=cx+rand(-spread,spread);let edge=Math.abs(x-cx)/Math.max(spread,1);if(Math.random()<.25) x=cx+Math.sin(t*28)*spread*.65+rand(-3,3);tree.push({x,y,baseX:x,baseY:y, r:rand(.45,2.1),a:rand(.35,.95),tw:rand(0,6.28),gold:Math.random()<.09})}
+for(let i=0;i<95;i++){let t=rand(.08,.98),y=top+t*height,spread=t*height*.39;tree.push({x:cx+rand(-spread,spread),y,r:rand(1.2,2.8),a:1,tw:rand(0,6.28),gold:true,orn:true})}}
+function drawTree(time){let cx=w/2,top=h*.25,height=Math.min(h*.47,390),base=top+height;ctx.save();ctx.globalCompositeOperation='lighter';
+tree.forEach((p,i)=>{let shimmer=.55+.45*Math.sin(time*.0015+p.tw);let x=p.x+Math.sin(time*.0005+p.tw)*1.8;ctx.beginPath();ctx.arc(x,p.y,p.r*(p.orn?1:1),0,Math.PI*2);ctx.fillStyle=p.gold?`rgba(255,255,255,${p.a*shimmer})`:`rgba(193,220,246,${p.a*shimmer})`;ctx.shadowBlur=p.orn?15:7;ctx.shadowColor=p.gold?'#fff':'#a8d6ff';ctx.fill()});
+let starY=top-15;ctx.beginPath();for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,r=i%2?7:16;ctx.lineTo(cx+Math.cos(a)*r,starY+Math.sin(a)*r)}ctx.closePath();ctx.fillStyle='#fff';ctx.shadowBlur=28;ctx.shadowColor='#e8f6ff';ctx.fill();
+ctx.restore();
+ctx.save();ctx.strokeStyle='rgba(221,239,255,.42)';ctx.lineWidth=1;ctx.shadowBlur=12;ctx.shadowColor='#d8efff';ctx.beginPath();ctx.moveTo(cx-12,base+5);ctx.lineTo(cx+12,base+5);ctx.stroke();ctx.restore()}
+function frame(t){ctx.clearRect(0,0,w,h);stars.forEach(s=>{s.a+=s.s;if(s.a>.9||s.a<.15)s.s*=-1;ctx.fillStyle=`rgba(225,240,255,${s.a})`;ctx.fillRect(s.x,s.y,s.r,s.r)});flakes.forEach(f=>{f.y+=f.v;f.x+=f.dr;if(f.y>h+4){f.y=-4;f.x=rand(0,w)}ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fillStyle='rgba(238,247,255,.62)';ctx.fill()});drawTree(t);requestAnimationFrame(frame)}
+resize();addEventListener('resize',resize);requestAnimationFrame(frame);
+const intro=document.getElementById('intro');document.getElementById('enter').onclick=()=>{intro.classList.add('hide');started=true;startMusic()};
+let audio=null,playing=false,osc=[],gain=null;
+function startMusic(){if(playing)return;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();gain=audio.createGain();gain.gain.value=.035;gain.connect(audio.destination);let notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5];let idx=0;function note(){if(!playing)return;let o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=notes[idx%notes.length];g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.22,audio.currentTime+.08);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.85);o.connect(g);g.connect(gain);o.start();o.stop(audio.currentTime+.9);idx++;setTimeout(note,620)}playing=true;note();document.getElementById('music').textContent='♫ 暂停音乐'}catch(e){}}
+function stopMusic(){playing=false;if(gain)gain.gain.setTargetAtTime(.0001,audio.currentTime,.08);document.getElementById('music').textContent='♫ 开启音乐'}
+document.getElementById('music').onclick=()=>{if(playing)stopMusic();else startMusic()};
+document.getElementById('replay').onclick=()=>{tree.forEach(p=>{p.x=w/2+(Math.random()-.5)*w*.8;p.y=rand(0,h)});setTimeout(()=>{makeTree()},500)};
+canvas.addEventListener('pointerdown',e=>{for(let i=0;i<35;i++){let f=flakes[i];f.x=e.clientX+rand(-70,70);f.y=e.clientY+rand(-70,70)}});
+</script>
+</body></html>
